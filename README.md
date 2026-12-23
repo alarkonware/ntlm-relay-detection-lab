@@ -26,7 +26,7 @@ The domain controller runs Active Directory with DNS, DHCP and Group Policy
 configured. DEV-PC-01 is a domain-joined workstation used to trigger the
 authentication.
 
-![Network diagram](screenshots/network-diagram.png)
+![Network diagram](images/network-scheme.png)
 
 ## Attack
 
@@ -44,7 +44,7 @@ reach a network path.
 5. As proof of access, a folder was created on the server from the attacker's
    session.
 
-![Attack diagram](screenshots/attack-diagram.png)
+![Attack diagram](images/ntlm-relay-attack-scheme.png)
 ![Rogue share](screenshots/rogue-share.png)
 ![Relay session on Kali](screenshots/kali-session.png)
 ![Proof folder created from Kali](screenshots/proof-kali.png)
