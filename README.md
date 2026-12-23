@@ -33,16 +33,20 @@ authentication.
 The attack abuses the way Windows automatically authenticates when it tries to
 reach a network path.
 
-1. A malicious shortcut is planted in a shared folder. Its target points to a
-   path hosted on the attacker (Kali).
-2. When the administrator opens the share, Windows automatically sends an NTLM
-   authentication attempt toward the attacker's host.
-3. Kali captures this authentication and relays it to DC01 instead of cracking
-   it.
-4. Because SMB signing is not enforced, the server accepts the relayed
-   authentication and the attacker gains an SMB session as the administrator.
-5. As proof of access, a folder was created on the server from the attacker's
-   session.
+1. A malicious Windows shortcut (.lnk) is planted inside a shared folder. Its
+   target references a UNC path whose host does not exist on the network.
+2. When the administrator browses the share, Windows attempts to resolve that
+   host and falls back to broadcast name resolution (LLMNR / NBT-NS).
+3. Responder, running on the Kali host, answers the broadcast and impersonates
+   the requested host, causing the administrator's machine to initiate NTLM
+   authentication toward the attacker.
+4. ntlmrelayx relays the captured NTLM authentication to DC01 over SMB in real
+   time.
+5. Because SMB signing is not enforced on the target, the server accepts the
+   relayed authentication and grants the attacker an authenticated SMB session
+   in the administrator's security context.
+6. To demonstrate impact, a folder is created on the server directly from the
+   relayed session, confirming write access under the compromised account.
 
 ![Attack diagram](images/ntlm-relay-attack-scheme.png)
 ![Rogue share](screenshots/rogue-share.png)
